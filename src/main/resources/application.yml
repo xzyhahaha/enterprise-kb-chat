@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: enterprise-kb-chat
+  profiles:
+    # 默认加载本地 application-pro.yml；该文件已加入 .gitignore，不提交。
+    active: ${SPRING_PROFILES_ACTIVE:pro}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/kb_chat?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 60MB
+  thymeleaf:
+    cache: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+kb:
+  # 上传文件保存目录，可以改成绝对路径。
+  storage-path: ./data/uploads
+  # 第一版使用近似 token 切分，后续可替换为真实 tokenizer。
+  chunk-token-size: 800
+  chunk-overlap-tokens: 150
+  embedding-batch-size: 16
+  retrieve-top-k: 5
+
+llm:
+  # 默认接入阿里云百炼 OpenAI 兼容模式。
+  provider: aliyun
+  # 你提供的华北2（北京）地域 Base URL。
+  base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  # 默认配置不写真实密钥，本地 application-pro.yml 覆盖。
+  api-key: ${DASHSCOPE_API_KEY:}
+  chat-model: qwen-plus
+  embedding-model: text-embedding-v4
+  temperature: 0.2
+  max-tokens: 2048

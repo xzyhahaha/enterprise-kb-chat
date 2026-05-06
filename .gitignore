@@ -1,0 +1,8 @@
+target/
+data/
+config/application*.yml
+src/main/resources/application-pro.yml
+.idea/
+*.iml
+*.log
+.env
